@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html class="sl-root decks fullscreen" lang="@@LANG@@">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1600, viewport-fit=cover">
+<title>@@TITLE@@</title>
+@@OG@@<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="lib/deck.css">
+@@FONTS@@</head>
+<body class="@@BODY@@">
+<div class="reveal">
+<div class="slides">@@SLIDES@@</div>
+</div>
+<script src="lib/reveal.js"></script>
+<script src="lib/zoom.js"></script>
+<script>
+(function () {
+  var root = document.documentElement;
+  var ua = navigator.userAgent;
+  if (/Macintosh/.test(ua)) root.classList.add('ua-mac');
+  if (/Chrome/.test(ua)) root.classList.add('ua-chrome');
+  root.classList.add('loaded');
+  var cfg = @@CFG@@;
+  cfg.plugins = [RevealZoom];
+  Reveal.initialize(cfg).then(function () { root.classList.add('reveal-is-ready'); });
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function () { root.classList.add('fonts-are-ready'); if (Reveal.isReady()) Reveal.layout(); });
+  } else { root.classList.add('fonts-are-ready'); }
+})();
+</script>
+</body>
+</html>
